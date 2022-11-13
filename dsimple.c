@@ -108,7 +108,7 @@ void Setup_Display_And_Screen (
     xcb_connection_t **dpy,	/* MODIFIED */
     xcb_screen_t **screen)	/* MODIFIED */
 {
-    int screen_number, i, err;
+    int screen_number, err;
 
     /* Open Display */
     *dpy = xcb_connect (display_name, &screen_number);
@@ -141,7 +141,7 @@ void Setup_Display_And_Screen (
 			 screen_number, screen_count-1 );
 	}
 
-	for (i = 0; i < screen_number; i++)
+	for (int i = 0; i < screen_number; i++)
 	    xcb_screen_next(&screen_iter);
 	*screen = screen_iter.data;
     }
@@ -178,7 +178,6 @@ xcb_window_t Select_Window(xcb_connection_t *dpy,
 			   int descend)
 {
     xcb_cursor_t cursor;
-    xcb_generic_event_t *event;
     xcb_window_t target_win = XCB_WINDOW_NONE;
     xcb_window_t root = screen->root;
     int buttons = 0;
@@ -202,6 +201,8 @@ xcb_window_t Select_Window(xcb_connection_t *dpy,
     /* Let the user select a window... */
     while ((target_win == XCB_WINDOW_NONE) || (buttons != 0)) {
 	/* allow one more event */
+	xcb_generic_event_t *event;
+
 	xcb_allow_events (dpy, XCB_ALLOW_SYNC_POINTER, XCB_TIME_CURRENT_TIME);
 	xcb_flush (dpy);
 	event = xcb_wait_for_event (dpy);
@@ -448,8 +449,6 @@ Print_X_Error (
     xcb_generic_error_t *err
     )
 {
-    char buffer[256] = "";
-
     if ((err == NULL) || (err->response_type != 0)) /* not an error */
 	return;
 
@@ -461,6 +460,8 @@ Print_X_Error (
     }
     else
     {
+	char buffer[256] = "";
+
 	switch (err->error_code)
 	{
 	    case XCB_REQUEST:
