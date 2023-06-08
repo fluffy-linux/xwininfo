@@ -150,6 +150,7 @@ same time.
 .TP 8
 .B \-all
 This option is a quick way to ask for all information possible.
+To get all information for all windows use \fB\-tree\fP \fB\-root\fP \fB\-all\fP.
 .PP
 .TP 8
 .B "\-d, \-display" \fIhost:dpy\fP
