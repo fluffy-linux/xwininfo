@@ -280,7 +280,7 @@ static size_t strlcat (char *dst, const char *src, size_t dstsize)
  */
 _X_NORETURN _X_COLD
 static void
-usage (void)
+usage (int exitcode)
 {
     fprintf (stderr,
 	     "usage:  %s [-options ...]\n\n"
@@ -306,7 +306,7 @@ usage (void)
 	     "    -all                  -tree, -stats, -bits, -events, -wm, -size, -shape\n"
 	     "\n",
 	     program_name);
-    exit (1);
+    exit (exitcode);
 }
 
 /*
@@ -461,7 +461,7 @@ main (int argc, char **argv)
     /* Handle our command line arguments */
     for (int i = 1; i < argc; i++) {
 	if (!strcmp (argv[i], "-help"))
-	    usage ();
+	    usage (EXIT_SUCCESS);
 	if (!strcmp (argv[i], "-display") || !strcmp (argv[i], "-d")) {
 	    if (++i >= argc)
 		Fatal_Error("-display requires argument");
@@ -538,11 +538,11 @@ main (int argc, char **argv)
 	}
 	if (!strcmp(argv[i], "-version")) {
 	    puts(PACKAGE_STRING);
-	    exit(0);
+	    exit(EXIT_SUCCESS);
 	}
 	fprintf (stderr, "%s: unrecognized argument %s\n\n",
 		 program_name, argv[i]);
-	usage ();
+	usage (EXIT_FAILURE);
     }
 
     Setup_Display_And_Screen (display_name, &dpy, &screen);
@@ -689,7 +689,7 @@ main (int argc, char **argv)
 	iconv_close (iconv_from_utf8);
     }
 #endif
-    exit (0);
+    exit (EXIT_SUCCESS);
 }
 
 /* Ensure win_attributes field is filled in */
