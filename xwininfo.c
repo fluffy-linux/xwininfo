@@ -460,7 +460,7 @@ main (int argc, char **argv)
 
     /* Handle our command line arguments */
     for (int i = 1; i < argc; i++) {
-	if (!strcmp (argv[i], "-help"))
+	if (!strcmp (argv[i], "-help") || !strcmp (argv[i], "--help"))
 	    usage (EXIT_SUCCESS);
 	if (!strcmp (argv[i], "-display") || !strcmp (argv[i], "-d")) {
 	    if (++i >= argc)
@@ -536,7 +536,7 @@ main (int argc, char **argv)
 	    tree = stats = bits = events = wm = size = shape = 1;
 	    continue;
 	}
-	if (!strcmp(argv[i], "-version")) {
+	if (!strcmp(argv[i], "-version") || !strcmp(argv[i], "--version")) {
 	    puts(PACKAGE_STRING);
 	    exit(EXIT_SUCCESS);
 	}
