@@ -826,6 +826,8 @@ Display_Window_Id (struct wininfo *w, Bool newline_wanted)
 	    wm_name_len = xcb_get_property_value_length (prop);
 	    wm_name_encoding = prop->type;
 	} else { /* No _NET_WM_NAME, check WM_NAME */
+	    free (prop);
+	    prop = NULL;
 #ifdef USE_XCB_ICCCM
 	    got_reply = xcb_icccm_get_wm_name_reply (dpy, w->wm_name_cookie,
 						     &wmn_reply, NULL);
@@ -864,9 +866,8 @@ Display_Window_Id (struct wininfo *w, Bool newline_wanted)
 #ifdef USE_XCB_ICCCM
 	if (got_reply)
 	    xcb_icccm_get_text_property_reply_wipe (&wmn_reply);
-#else
-	free (prop);
 #endif
+	free (prop);
     }
 
     if (newline_wanted)
