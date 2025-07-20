@@ -210,6 +210,7 @@ xcb_window_t Select_Window(xcb_connection_t *dpy,
     grab_reply = xcb_grab_pointer_reply (dpy, grab_cookie, &err);
     if (grab_reply->status != XCB_GRAB_STATUS_SUCCESS)
 	Fatal_Error ("Can't grab the mouse.");
+    free (grab_reply);
 
     /* Let the user select a window... */
     while ((target_win == XCB_WINDOW_NONE) || (buttons != 0)) {
