@@ -56,6 +56,7 @@ endif
 dep_iconv = dependency('iconv', required: false)
 conf.set('HAVE_ICONV',
          cc.has_function('iconv', args: system_extensions,
+                         prefix: '#include <iconv.h>',
                          dependencies: dep_iconv) ? '1' : false)
 iconv_const = cc.compiles('''
 #include <iconv.h>
@@ -85,11 +86,13 @@ conf.set('ICONV_CONST', iconv_const ? 'const' : '')
 
 # Checks for library functions
 conf.set('HAVE_STRLCAT',
-         cc.has_function('strlcat', args: system_extensions) ? '1' : false)
+         cc.has_function('strlcat', args: system_extensions,
+                         prefix: '#include <string.h>') ? '1' : false)
 
 # Use POSIX strnlen or the implementation supplied in this module
 extra_sources = []
-have_strnlen = cc.has_function('strnlen', args: system_extensions)
+have_strnlen = cc.has_function('strnlen', args: system_extensions,
+                               prefix: '#include <string.h>')
 conf.set('HAVE_STRNLEN', have_strnlen ? '1' : false,
   description: 'Define to 1 if you have a working strnlen function.')
 if not have_strnlen
