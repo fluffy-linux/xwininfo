@@ -25,7 +25,7 @@
 project(
   'xwininfo',
   'c',
-  version: '1.1.6',
+  version: '1.1.7',
   license: 'MIT AND MIT-open-group AND HPND-sell-variant',
   license_files: 'COPYING',
   meson_version: '>= 1.3.0',
